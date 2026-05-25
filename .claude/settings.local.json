@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import yfinance; print\\('yfinance OK'\\)\")",
+      "Bash(python -c \"import matplotlib; print\\('matplotlib OK'\\)\")",
+      "Bash(python -c \"from data import fetch_data, compute_indicators; from backtest import generate_signals, run_backtest; print\\('imports OK'\\)\")",
+      "Bash(uv *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(curl -s \"https://stooq.com/q/d/l/?s=tsla.us&d1=20200101&d2=20241231&i=d\")"
+    ]
+  }
+}
