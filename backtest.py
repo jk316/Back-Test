@@ -26,8 +26,11 @@ def generate_signals(df: pd.DataFrame) -> pd.DataFrame:
     df["Buy_Breakout"] = (
         (df["Close"] > df["MA20"])
         & (df["MA20"] >= df["MA60"])
-        & (df["Turnover_Rate"] > df["Turnover_MA20"] * 2)
-        & (df["Close_Shift1"] <= df["MA20_Shift1"])
+        & (df["Turnover_Rate"] > df["Turnover_MA20"] * 1.5)
+        & (
+            (df["Close_Shift1"] <= df["MA20_Shift1"])
+            | ((df["Close_Shift1"] > df["MA20_Shift1"]) & (df["Close_Shift1"] <= df["MA20_Shift1"] * 1.02))
+        )
     )
 
     # 场景二：缩量回踩企稳
